@@ -46,6 +46,15 @@
         if (m) m.setAttribute('content', theme === 'dark' ? '#08090c' : '#f4f2ec')
       } catch (e) {}
     </script>
+    <script>
+      // iOS 26 draws a blur over the top edge of home-screen apps. Mark that case so the CSS can keep the
+      // header clear of the blur (see --edge-clear in tokens.css).
+      try {
+        var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+        var standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches
+        if (ios && standalone) document.documentElement.classList.add('ios-standalone')
+      } catch (e) {}
+    </script>
     <style>
       html, body { margin: 0; height: 100%; background: #08090c; }
       html[data-theme='light'], html[data-theme='light'] body { background: #f4f2ec; }

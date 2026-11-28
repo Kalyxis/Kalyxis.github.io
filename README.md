@@ -213,7 +213,7 @@ Programs read standard input from the **Input** tab, one value per line. In Pyth
 
 ![Language modes](assets/languages.svg)
 
-Thirty four modes, each loaded on demand so the app shell stays small. Python, JavaScript and HTML run in the Console. Eleven languages format with Prettier: JavaScript, TypeScript, JSON, CSS, SCSS, Less, HTML, Vue, Markdown, YAML and GraphQL.
+Thirty four modes, each loaded on demand so the app shell stays small. Python, JavaScript and HTML run in the Console, and C and C++ run there too through an online compiler. Eleven languages format with Prettier: JavaScript, TypeScript, JSON, CSS, SCSS, Less, HTML, Vue, Markdown, YAML and GraphQL.
 
 ---
 
@@ -393,7 +393,7 @@ kalyxis.github.io/
 │   │   ├── documents/            DocumentSource, DocumentSession, DocumentManager
 │   │   ├── editor/               EditorController, theme, rainbow brackets, syntax lint
 │   │   ├── languages/            catalog, LanguageRegistry, GraphQL mode
-│   │   ├── run/                  Runner, Python, JavaScript and HTML runners, workers
+│   │   ├── run/                  Runner, Python, JavaScript, HTML, C and C++ runners, workers
 │   │   ├── services/             Settings, Dialog, Toast, Workspace, AutoSave and more
 │   │   ├── templates/            Example programs
 │   │   └── util/                 Emitter, paths, platform, text, timing
@@ -412,6 +412,7 @@ kalyxis.github.io/
 ## <img src="assets/icons/info.svg" width="24" height="24" align="absmiddle" alt=""/> Notes and limits
 
 - **CodeMirror 6, not Monaco.** Monaco does not support touch input, so it cannot edit code on a phone. CodeMirror keeps the app shell small (about 150 KB gzipped) and fully touch ready. Monaco's type aware TypeScript IntelliSense and minimap have no CodeMirror equivalent, so they are not included. Syntax checking and completion come from each language grammar.
+- **C and C++ need the internet.** A browser cannot compile native code on its own, so Run sends the file to the free [Wandbox](https://wandbox.org) service (GCC), which returns the output. The source of the file being run leaves the device, and nothing runs offline. Python, JavaScript and HTML are unaffected.
 - **Python needs one download.** Pyodide loads from jsDelivr the first time it runs, then works offline from the cache.
 - **No interactive input mid run.** The browser cannot do it without special server headers, so programs read their input from the Input tab.
 - **Previews have no editor storage.** HTML previews run in a sandbox, so `localStorage` inside a preview page is unavailable.
