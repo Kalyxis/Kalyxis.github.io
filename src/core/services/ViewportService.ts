@@ -27,20 +27,10 @@ export class ViewportService {
 
   private update(): void {
     const vv = window.visualViewport
-    const vvHeight = vv?.height ?? window.innerHeight
+    const height = vv?.height ?? window.innerHeight
+    const top = vv?.offsetTop ?? 0
     const root = document.documentElement
-    const keyboardOpen = Platform.isTouch && window.innerHeight - vvHeight > KEYBOARD_THRESHOLD
-    // iOS home-screen apps can report a viewport that is shorter than the screen (it leaves out the
-    // status bar strip), which left a dead band under the status bar. With no keyboard open, use the
-    // full screen height instead.
-    let height = vvHeight
-    let top = vv?.offsetTop ?? 0
-    if (root.classList.contains('ios-standalone') && !keyboardOpen) {
-      const portrait = window.innerWidth < window.innerHeight
-      const full = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height)
-      if (full > height && full - height < 120) height = full
-      top = 0
-    }
+    const keyboardOpen = Platform.isTouch && window.innerHeight - height > KEYBOARD_THRESHOLD
     root.style.setProperty('--vv-h', `${Math.round(height)}px`)
     root.style.setProperty('--vv-top', `${Math.round(top)}px`)
     const wide = window.matchMedia('(min-width: 900px)').matches
