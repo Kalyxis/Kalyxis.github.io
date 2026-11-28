@@ -132,5 +132,5 @@
   --top-inset: calc(var(--safe-top) + var(--edge-clear));
 }
 :root.ios-standalone {
-  --edge-clear: 44px;
+  --edge-clear: 28px;
 }
