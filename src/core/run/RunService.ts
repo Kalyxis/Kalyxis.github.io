@@ -108,7 +108,7 @@ export class RunService {
     if (!session) return
     const runner = this.deps.runners.forLanguage(session.languageId)
     if (!runner) {
-      this.deps.toasts.show('Run works with Python, JavaScript and HTML files.')
+      this.deps.toasts.show('Run works with Python, JavaScript, HTML, C and C++ files.')
       return
     }
     const token = ++this.token

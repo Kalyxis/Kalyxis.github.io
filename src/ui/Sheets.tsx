@@ -45,7 +45,7 @@ export function NewMenu() {
       <MenuItem icon={<FilePlus {...icon} />} label="New file" hint="Create a file in the current folder" onClick={run(() => void app.actions.newFile())} />
       <MenuItem icon={<FileText {...icon} />} label="Scratch buffer" hint="A temporary file you can save later" onClick={run(() => app.actions.newScratch())} />
       <MenuItem icon={<Terminal {...icon} />} label="Terminal" hint="A free Python sandbox with a console" onClick={run(() => patchUi({ terminalOpen: true }))} />
-      <MenuItem icon={<Sparkles {...icon} />} label="From an example" hint="Python, JavaScript and HTML starters" onClick={run(() => patchUi({ examplesOpen: true }))} />
+      <MenuItem icon={<Sparkles {...icon} />} label="From an example" hint="Python, JavaScript, HTML and C++ starters" onClick={run(() => patchUi({ examplesOpen: true }))} />
       <MenuItem
         icon={<Upload {...icon} />}
         label="Open files"
@@ -130,6 +130,7 @@ export function ExamplesSheet() {
       { id: 'python', label: 'Python' },
       { id: 'javascript', label: 'JavaScript' },
       { id: 'html', label: 'HTML' },
+      { id: 'cpp', label: 'C++' },
       { id: 'plaintext', label: 'Other' },
     ]
     return order.map((g) => ({ ...g, items: EXAMPLES.filter((e) => e.languageId === g.id) })).filter((g) => g.items.length)

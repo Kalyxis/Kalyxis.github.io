@@ -17,6 +17,10 @@ const js = (id: string, title: string, blurb: string, code: string, stdin?: stri
   id: `js-${id}`, title, blurb, languageId: 'javascript', fileName: `${id}.js`, code, stdin,
 })
 
+const cpp = (id: string, title: string, blurb: string, code: string, stdin?: string): Example => ({
+  id: `cpp-${id}`, title, blurb, languageId: 'cpp', fileName: `${id}.cpp`, code, stdin,
+})
+
 export const STARTER_PY = `# Welcome to Kalyxis.
 # Write Python here and press Run.
 name = "world"
@@ -207,5 +211,53 @@ console.log(sortBy(people, "age").map((p) => p.name))
 </html>
 `,
   },
+  cpp('hello', 'Hello, C++', 'iostream, vector, loops', `#include <iostream>
+#include <string>
+#include <vector>
+
+int main() {
+    std::string name = "world";
+    std::cout << "Hello, " << name << "!\\n";
+
+    std::vector<int> squares;
+    for (int i = 1; i <= 5; ++i) squares.push_back(i * i);
+
+    std::cout << "Squares:";
+    for (int s : squares) std::cout << ' ' << s;
+    std::cout << '\\n';
+    return 0;
+}
+`),
+  cpp('input', 'Ask for input', 'cin and getline, uses the Input panel', `#include <iostream>
+#include <string>
+
+int main() {
+    std::string name;
+    int age = 0;
+    std::cout << "What is your name? ";
+    std::getline(std::cin, name);
+    std::cout << "How old are you? ";
+    std::cin >> age;
+    std::cout << name << " will be " << age + 1 << " next year.\\n";
+    return 0;
+}
+`, 'Ada\n30'),
+  cpp('stl', 'Sort and map', 'algorithm, lambdas, structured bindings', `#include <algorithm>
+#include <iostream>
+#include <map>
+#include <string>
+#include <vector>
+
+int main() {
+    std::vector<std::string> words = {"raven", "ember", "lumen", "quartz"};
+    std::sort(words.begin(), words.end(), [](const auto& a, const auto& b) { return a.size() > b.size(); });
+
+    std::map<std::string, std::size_t> lengths;
+    for (const auto& w : words) lengths[w] = w.size();
+
+    for (const auto& [word, size] : lengths) std::cout << word << " -> " << size << '\\n';
+    return 0;
+}
+`),
   { id: 'blank', title: 'Blank file', blurb: 'Start from nothing', languageId: 'plaintext', fileName: 'untitled.txt', code: '' },
 ]
