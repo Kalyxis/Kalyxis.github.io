@@ -132,5 +132,14 @@
   --top-inset: calc(var(--safe-top) + var(--edge-clear));
 }
 :root.ios-standalone {
-  --edge-clear: 28px;
+  --edge-clear: 14px;
+}
+
+/*
+ * iOS home-screen apps can leave a strip at the bottom that the page cannot draw into. It shows the
+ * page background, so make that background match the status bar and it reads as part of it.
+ */
+html.ios-standalone,
+html.ios-standalone body {
+  background: var(--bg-2) !important;
 }
