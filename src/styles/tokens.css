@@ -120,3 +120,17 @@
   --shadow: 0 -10px 40px rgba(20, 22, 26, 0.18);
   --noise-opacity: 0.05;
 }
+
+/*
+ * Top of the screen. iOS 26 blurs the strip under the status bar of home-screen apps, and the blur
+ * reaches roughly 40pt below it, which made the header unreadable. On iOS home-screen apps the header
+ * is pushed down by --edge-clear so it sits below that strip. Nothing changes anywhere else.
+ */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --edge-clear: 0px;
+  --top-inset: calc(var(--safe-top) + var(--edge-clear));
+}
+:root.ios-standalone {
+  --edge-clear: 44px;
+}

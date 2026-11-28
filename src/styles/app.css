@@ -230,8 +230,8 @@
   display: flex;
   align-items: center;
   gap: 2px;
-  height: calc(54px + env(safe-area-inset-top, 0px));
-  padding: env(safe-area-inset-top, 0px) 6px 0;
+  height: calc(54px + var(--top-inset));
+  padding: var(--top-inset) 6px 0;
   background: var(--bg-2);
   border-bottom: 1px solid var(--border);
   -webkit-font-smoothing: antialiased;
@@ -981,7 +981,7 @@
   right: 0;
   top: var(--vv-top, 0px);
   height: var(--vv-h, 100dvh);
-  padding-top: env(safe-area-inset-top, 0px);
+  padding-top: var(--top-inset);
 }
 
 /* ------------------------------------------------------------------ status bar and key bar */
