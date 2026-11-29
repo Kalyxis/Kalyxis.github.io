@@ -62,9 +62,8 @@ function LiveInput() {
         value={value}
         readOnly={!waiting}
         onChange={(e) => setValue(e.target.value)}
-        style={{ width: `${Math.max(6, value.length + 2)}ch` }}
+        style={{ width: `${Math.max(8, value.length + 2)}ch` }}
         aria-label="Program input"
-        placeholder={waiting ? 'type here' : ''}
         enterKeyHint="send"
         inputMode="text"
         autoCapitalize="off"
