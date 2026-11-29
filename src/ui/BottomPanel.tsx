@@ -1,5 +1,5 @@
-import { ChevronDown, ChevronUp, Copy, Eye, Keyboard, Maximize2, Minimize2, RotateCw, Terminal, Trash2, TriangleAlert, CircleAlert } from 'lucide-react'
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
+import { ChevronDown, ChevronUp, Copy, CornerDownLeft, Eye, Keyboard, Maximize2, Minimize2, RotateCw, Terminal, Trash2, TriangleAlert, CircleAlert } from 'lucide-react'
+import { useEffect, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { app } from '../app/container'
 import { clamp } from '../core/util/timing'
 import { activeTabSelector, useAppStore, type PanelTab } from '../store/useAppStore'
@@ -12,6 +12,9 @@ function StatusChip() {
   if (run.status === 'running') {
     label = run.runtime === 'loading' ? 'Loading runtime' : 'Running'
     tone = 'run'
+  } else if (run.status === 'waiting') {
+    label = 'Waiting for input'
+    tone = 'warn'
   } else if (run.status === 'done') {
     label = run.ms !== null ? `Done in ${run.ms} ms` : 'Done'
     tone = 'ok'
@@ -30,17 +33,71 @@ function StatusChip() {
   )
 }
 
+/** The line where the person types input for a running program, shown right after the program's last output. */
+function LiveInput() {
+  const status = useAppStore((s) => s.run.status)
+  const [value, setValue] = useState('')
+  const ref = useRef<HTMLInputElement>(null)
+  const waiting = status === 'waiting'
+
+  useEffect(() => {
+    if (waiting) ref.current?.focus({ preventScroll: true })
+  }, [waiting])
+
+  const send = (event?: FormEvent) => {
+    event?.preventDefault()
+    if (!waiting) return
+    const text = value
+    setValue('')
+    void app.runs.submitInput(text)
+    // Keep the keyboard open for the next line.
+    ref.current?.focus({ preventScroll: true })
+  }
+
+  return (
+    <form className={`v-live ${waiting ? 'is-waiting' : 'is-busy'}`} onSubmit={send}>
+      <input
+        ref={ref}
+        className="v-live-field"
+        value={value}
+        readOnly={!waiting}
+        onChange={(e) => setValue(e.target.value)}
+        style={{ width: `${Math.max(6, value.length + 2)}ch` }}
+        aria-label="Program input"
+        placeholder={waiting ? 'type here' : ''}
+        enterKeyHint="send"
+        inputMode="text"
+        autoCapitalize="off"
+        autoCorrect="off"
+        autoComplete="off"
+        spellCheck={false}
+      />
+      <span className="v-live-actions">
+        <button type="submit" className="v-live-btn" disabled={!waiting} aria-label="Send input">
+          <CornerDownLeft size={15} strokeWidth={1.6} />
+          <span>Send</span>
+        </button>
+        <button type="button" className="v-live-btn" disabled={!waiting} onClick={() => void app.runs.endInput()} aria-label="End input" title="End of input (like Ctrl+D)">
+          <span>End input</span>
+        </button>
+      </span>
+    </form>
+  )
+}
+
 function ConsolePane() {
   const chunks = useAppStore((s) => s.run.chunks)
   const status = useAppStore((s) => s.run.status)
+  const live = useAppStore((s) => s.run.live)
   const tab = useAppStore(activeTabSelector)
   const ref = useRef<HTMLDivElement>(null)
   const stick = useRef(true)
+  const showInput = status === 'waiting' || (live && status === 'running' && chunks.length > 0)
 
   useEffect(() => {
     const el = ref.current
     if (el && stick.current) el.scrollTop = el.scrollHeight
-  }, [chunks])
+  }, [chunks, showInput])
 
   const runnable = tab ? app.runners.forLanguage(tab.languageId) !== null : false
   return (
@@ -51,10 +108,14 @@ function ConsolePane() {
         const el = e.currentTarget
         stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 40
       }}
+      onClick={(e) => {
+        if (status !== 'waiting' || window.getSelection()?.toString()) return
+        if (!(e.target as HTMLElement).closest('.v-live')) ref.current?.querySelector<HTMLInputElement>('.v-live-field')?.focus({ preventScroll: true })
+      }}
       tabIndex={0}
       aria-label="Console output"
     >
-      {chunks.length === 0 ? (
+      {chunks.length === 0 && !showInput ? (
         <div className="v-empty-small">
           <p>{status === 'running' ? 'Waiting for output.' : runnable ? 'Output appears here. Press Run to start.' : 'Open a Python, JavaScript or HTML file to run it.'}</p>
         </div>
@@ -65,6 +126,7 @@ function ConsolePane() {
               {chunk.text}
             </span>
           ))}
+          {showInput ? <LiveInput /> : null}
         </pre>
       )}
     </div>

@@ -14,8 +14,8 @@ export function AppBar() {
   const status = useAppStore((s) => s.run.status)
   const runtime = useAppStore((s) => s.run.runtime)
   const runner = tab ? app.runners.forLanguage(tab.languageId) : null
-  const running = status === 'running'
-  const starting = running && runtime === 'loading'
+  const running = status === 'running' || status === 'waiting'
+  const starting = status === 'running' && runtime === 'loading'
 
   const subtitle = tab
     ? tab.untitled
