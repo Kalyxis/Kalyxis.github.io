@@ -18,11 +18,11 @@ export interface TabMeta {
 }
 
 export type PanelTab = 'console' | 'input' | 'problems' | 'preview'
-export type RunStatus = 'idle' | 'running' | 'done' | 'error' | 'stopped'
+export type RunStatus = 'idle' | 'running' | 'waiting' | 'done' | 'error' | 'stopped'
 export type RuntimeState = 'idle' | 'loading' | 'ready'
 
 export interface ConsoleChunk {
-  kind: 'stdout' | 'stderr' | 'info'
+  kind: 'stdout' | 'stderr' | 'info' | 'input'
   text: string
 }
 
@@ -107,6 +107,8 @@ export interface RunState {
   error: string | null
   runner: string | null
   runtime: RuntimeState
+  /** A program is running with live input: the console shows an input field while it is waiting or continuing. */
+  live: boolean
 }
 
 export interface CursorState {
@@ -170,7 +172,7 @@ export const useAppStore = create<AppState>((set) => ({
     exportJob: null,
     terminalOpen: false,
   },
-  run: { status: 'idle', chunks: [], chars: 0, ms: null, error: null, runner: null, runtime: 'idle' },
+  run: { status: 'idle', chunks: [], chars: 0, ms: null, error: null, runner: null, runtime: 'idle', live: false },
   preview: { html: null, key: 0 },
   cursor: { line: 1, col: 1, selected: 0, lines: 1 },
   problems: [],

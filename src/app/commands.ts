@@ -74,7 +74,7 @@ export function registerCommands(s: Services): void {
   // Run
   add('run.terminal', 'Open Terminal (Python sandbox)', 'Run', () => ui({ terminalOpen: true }), { keywords: 'python sandbox scratchpad free play console' })
   add('run.run', 'Run', 'Run', () => actions.run(), { enabled: () => runs.canRun() })
-  add('run.stop', 'Stop', 'Run', () => actions.stop(), { enabled: () => useAppStore.getState().run.status === 'running' })
+  add('run.stop', 'Stop', 'Run', () => actions.stop(), { enabled: () => ['running', 'waiting'].includes(useAppStore.getState().run.status) })
   add('run.clear', 'Clear console', 'Run', () => runs.clear())
   add('run.console', 'Show console', 'Run', () => actions.openPanel('console'))
   add('run.input', 'Show input (stdin)', 'Run', () => actions.openPanel('input'), { keywords: 'stdin' })

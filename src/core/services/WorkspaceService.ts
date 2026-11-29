@@ -3,7 +3,7 @@ import type { FileSystemProvider, FsEntry } from '../fs/FileSystemProvider'
 import { LocalFileSystem } from '../fs/LocalFileSystem'
 import { NativeFileSystem } from '../fs/NativeFileSystem'
 import { detectLanguage } from '../languages/catalog'
-import { STARTER_HTML, STARTER_JS, STARTER_PY, WELCOME_MD } from '../templates/examples'
+import { WELCOME_MD } from '../templates/examples'
 import { Emitter } from '../util/Emitter'
 import { basename, dirname, isInside, joinPath, normalizePath, rebase, ROOT, segments, uniqueName, validateName } from '../util/paths'
 import { Platform } from '../util/platform'
@@ -55,10 +55,8 @@ export class WorkspaceService {
   }
 
   private async seed(): Promise<void> {
+    // Only the welcome note. Starter files come from "Start from an example" when the person wants them.
     await this.local.writeText('/welcome.md', WELCOME_MD)
-    await this.local.writeText('/main.py', STARTER_PY)
-    await this.local.writeText('/main.js', STARTER_JS)
-    await this.local.writeText('/index.html', STARTER_HTML)
   }
 
   /** Switches the explorer to a provider and loads its root. */
