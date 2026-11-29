@@ -12,7 +12,7 @@ import '../../styles/terminal.css'
 import { TerminalEditor, type TerminalEditorHandle } from './TerminalEditor'
 
 interface Chunk {
-  kind: 'stdout' | 'stderr' | 'info'
+  kind: 'stdout' | 'stderr' | 'info' | 'input'
   text: string
 }
 type RunState = 'idle' | 'running' | 'done' | 'error' | 'stopped'
