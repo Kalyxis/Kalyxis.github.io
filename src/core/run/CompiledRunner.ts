@@ -1,3 +1,4 @@
+import { buildPrelude, parseLiveOutput, stripMarkers } from './liveInput'
 import { Runner, type OutputSink, type RunFailure, type RunOutcome, type RunRequest } from './Runner'
 
 /**
@@ -65,6 +66,7 @@ export class CompiledRunner extends Runner {
   readonly label: string
   readonly kind = 'console' as const
   readonly languages: readonly string[]
+  override readonly live = true
 
   private controller: AbortController | null = null
   private readonly spec: CompiledLanguage
@@ -104,10 +106,13 @@ export class CompiledRunner extends Runner {
         }),
       ])
       const compiler = pickCompiler(list, this.spec.wandboxLanguage, this.spec.fallbackCompiler)
+      // Live mode serves input from the source itself, so the service sends no stdin of its own.
+      const live = request.live && (this.spec.languageId === 'cpp' || this.spec.languageId === 'c') ? request.live : null
+      const prelude = live ? buildPrelude(this.spec.languageId as 'c' | 'cpp', live.lines, live.closed) : ''
       const body = JSON.stringify({
-        code: request.code,
+        code: prelude + request.code,
         compiler,
-        stdin: request.stdin,
+        stdin: live ? '' : request.stdin,
         'compiler-option-raw': this.spec.flags.join('\n'),
         save: false,
       })
@@ -130,10 +135,19 @@ export class CompiledRunner extends Runner {
       const status = Number(result.status ?? 0)
       const ran = output !== '' || errors !== ''
 
-      if (compilerText) sink.write('stderr', `${compilerText}\n`)
-      if (output) sink.write('stdout', output)
+      // If the live input helper itself fails to build on some compiler, fall back to a plain run.
+      if (live && status !== 0 && !ran && /\bkx_|KxBuf|KxInstall/.test(compilerText)) return await this.run({ ...request, live: undefined }, sink)
+
+      if (compilerText) sink.write('stderr', `${stripMarkers(compilerText)}\n`)
+      let needsInput = false
+      if (live) {
+        const parsed = parseLiveOutput(output, live.lines)
+        needsInput = parsed.needsInput
+        for (const part of parsed.parts) sink.write(part.kind, part.text)
+      } else if (output) sink.write('stdout', stripMarkers(output))
       if (errors) sink.write('stderr', errors)
 
+      if (needsInput && !result.signal) return { ms: elapsed(), needsInput: true }
       if (status !== 0 && !ran && compilerText) return { ms: elapsed(), failure: 'runtime', error: 'Compilation failed.' }
       if (result.signal) return { ms: elapsed(), failure: 'runtime', error: `The program was stopped: ${result.signal}.` }
       if (status !== 0) return { ms: elapsed(), failure: 'runtime', error: `The program exited with status ${status}.` }
