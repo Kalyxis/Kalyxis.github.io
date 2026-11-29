@@ -894,6 +894,64 @@
 .v-out-info {
   color: var(--text-3);
 }
+.v-out-input {
+  color: var(--star);
+}
+.v-live {
+  display: inline;
+  margin: 0;
+}
+.v-live-field {
+  display: inline-block;
+  min-width: 6ch;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1px solid var(--star);
+  border-radius: 0;
+  background: transparent;
+  color: var(--star);
+  font: inherit;
+  outline: none;
+  caret-color: var(--star);
+  vertical-align: baseline;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.v-live-field::placeholder {
+  color: var(--text-4);
+}
+.v-live.is-busy .v-live-field {
+  border-bottom-color: var(--border);
+}
+.v-live-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.v-live-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--text-2);
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.v-live-btn:first-child {
+  border-color: var(--star);
+  color: var(--star);
+}
+.v-live-btn:disabled {
+  opacity: 0.4;
+}
 .v-input-pane {
   flex: 1;
   min-height: 0;
