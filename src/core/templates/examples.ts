@@ -66,8 +66,10 @@ A pocket code editor for the hour after dusk. Everything you write is stored on 
 ## Quick start
 
 - Open the file list with the menu button at the top left.
-- Tap **Run** to execute Python, JavaScript or an HTML page. Output appears in the Console.
-- Programs that read input take their lines from the **Input** tab, one value per line.
+- Create a file with the plus button, or pick **Start from an example**.
+- Tap **Run** to execute Python, JavaScript, C, C++ or an HTML page. Output appears in the Console.
+- C and C++ programs ask for input right in the Console, like a terminal. Type a line and tap Send.
+- Python and JavaScript read their input from the **Input** tab, one value per line.
 - The key bar above the keyboard has brackets, quotes, Tab and cursor keys.
 - Open the command palette from the dots menu to find every command.
 
