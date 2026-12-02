@@ -29,7 +29,7 @@ export function AppBar() {
         <Menu size={20} strokeWidth={1.4} />
       </IconButton>
       <div className="v-brand" aria-hidden={!wide}>
-        <Logo size={22} />
+        <Logo size={28} />
         <span>Kalyxis</span>
       </div>
       <div className="v-title">

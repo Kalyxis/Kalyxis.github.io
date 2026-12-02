@@ -11,7 +11,7 @@ export function Welcome() {
   return (
     <div className="v-welcome">
       <div className="v-welcome-inner">
-        <div className="v-welcome-mark"><Logo size={72} /></div>
+        <div className="v-welcome-mark"><Logo size={96} /></div>
         <h1>Kalyxis</h1>
         <p className="v-welcome-tag">A quiet place to write code, on any screen.</p>
         <div className="v-welcome-actions">

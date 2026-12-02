@@ -21,7 +21,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
     if (!this.state.error) return this.props.children
     return (
       <div className="v-crash" role="alert">
-        <Logo size={56} />
+        <Logo size={72} />
         <h1>Something went wrong</h1>
         <p>Your files are safe in this browser. Reload to continue.</p>
         <pre>{this.state.error.message}</pre>

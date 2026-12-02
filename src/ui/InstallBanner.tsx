@@ -8,7 +8,7 @@ export function InstallBanner() {
   if (!hint) return null
   return (
     <aside className="v-install" role="region" aria-label="Install Kalyxis">
-      <Logo size={30} />
+      <Logo size={36} />
       <div className="v-install-text">
         <strong>Install Kalyxis</strong>
         {hint === 'ios' ? (
