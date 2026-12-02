@@ -8,7 +8,7 @@ const SHELL = `kalyxis-shell-${BUILD}`;
 const RUNTIME = 'kalyxis-runtime-v1';
 const scope = self.registration.scope;
 const FILES = __PRECACHE__;
-const EXTRA = ['manifest.webmanifest', 'favicon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+const EXTRA = ['manifest.webmanifest', 'favicon.png', 'logo.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

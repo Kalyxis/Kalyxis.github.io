@@ -15,7 +15,6 @@
     <meta name="format-detection" content="telephone=no" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <!-- splash:start -->
     <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1320x2868.png" />
@@ -59,18 +58,13 @@
       html, body { margin: 0; height: 100%; background: #08090c; }
       html[data-theme='light'], html[data-theme='light'] body { background: #f4f2ec; }
       #boot { position: fixed; inset: 0; z-index: 0; display: grid; place-items: center; }
-      #boot svg { width: 64px; height: 64px; color: #cdd3d8; opacity: 0.9; animation: boot-pulse 1.6s ease-in-out infinite; }
-      html[data-theme='light'] #boot svg { color: #1d232a; }
+      #boot img { width: 72px; height: 72px; border-radius: 22.5%; opacity: 0.9; animation: boot-pulse 1.6s ease-in-out infinite; }
       @keyframes boot-pulse { 50% { opacity: 0.35; } }
     </style>
   </head>
   <body>
     <div id="boot" aria-hidden="true">
-      <svg viewBox="0 0 100 100" fill="none">
-        <circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="2" />
-        <circle cx="50" cy="50" r="33" stroke="currentColor" stroke-width="1" opacity="0.4" />
-        <path d="M50 18 L53.2 46.8 L82 50 L53.2 53.2 L50 82 L46.8 53.2 L18 50 L46.8 46.8 Z" fill="#d6c38f" />
-      </svg>
+      <img src="logo.png" width="72" height="72" alt="" draggable="false" />
     </div>
     <div id="root"></div>
     <noscript>Kalyxis needs JavaScript to run.</noscript>
