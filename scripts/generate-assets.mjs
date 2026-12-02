@@ -6,18 +6,27 @@ const root = fileURLToPath(new URL('..', import.meta.url))
 const SOURCE = `${root}public/app-icon-source.jpg`
 const BG = '#08090c'
 
-const png = async (size, file, fit = 'cover') => sharp(SOURCE)
-  .resize(size, size, { fit, position: 'centre' })
+// Crops from app-icon-source.jpg (tile is 100..1154 px, corners are rounded).
+const FULL = { left: 160, top: 160, width: 934, height: 934 } // square, corners safely inside the tile
+const TILE = { left: 100, top: 100, width: 1054, height: 1054 } // whole tile, gets rounded corners
+
+const full = (size, file) => sharp(SOURCE).extract(FULL).resize(size, size).png({ compressionLevel: 9 }).toFile(`${root}public/${file}`)
+const tileBuffer = async (size) => sharp(SOURCE)
+  .extract(TILE)
+  .resize(size, size)
+  .ensureAlpha()
+  .composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${Math.round(size * 0.225)}" fill="#fff"/></svg>`), blend: 'dest-in' }])
   .png({ compressionLevel: 9 })
-  .toFile(`${root}public/${file}`)
+  .toBuffer()
+const tile = async (size, file) => writeFile(`${root}public/${file}`, await tileBuffer(size))
 
 await mkdir(`${root}public/splash`, { recursive: true })
-await sharp(SOURCE).resize(64, 64, { fit: 'cover' }).png().toFile(`${root}public/favicon.png`)
-await writeFile(`${root}public/favicon.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><image href="app-icon-source.jpg" width="100" height="100" preserveAspectRatio="xMidYMid slice"/></svg>\n`)
-await png(192, 'icon-192.png')
-await png(512, 'icon-512.png')
-await png(512, 'icon-maskable-512.png', 'contain')
-await png(180, 'apple-touch-icon.png')
+await tile(384, 'logo.png')
+await tile(64, 'favicon.png')
+await tile(192, 'icon-192.png')
+await tile(512, 'icon-512.png')
+await full(512, 'icon-maskable-512.png')
+await full(180, 'apple-touch-icon.png')
 
 // [css width, css height, pixel ratio]
 const devices = [
@@ -31,7 +40,7 @@ for (const [w, h, r] of devices) {
   const ph = h * r
   const file = `splash/${pw}x${ph}.png`
   await sharp({ create: { width: pw, height: ph, channels: 3, background: BG } })
-    .composite([{ input: await sharp(SOURCE).resize(Math.round(Math.min(pw, ph) * 0.3), Math.round(Math.min(pw, ph) * 0.3), { fit: 'cover' }).png().toBuffer(), gravity: 'center' }])
+    .composite([{ input: await tileBuffer(Math.round(Math.min(pw, ph) * 0.3)), gravity: 'center' }])
     .png({ compressionLevel: 9 })
     .toFile(`${root}public/${file}`)
   links.push(`    <link rel="apple-touch-startup-image" media="(device-width: ${w}px) and (device-height: ${h}px) and (-webkit-device-pixel-ratio: ${r}) and (orientation: portrait)" href="${file}" />`)
